@@ -39,14 +39,14 @@ nav{position:sticky;top:0;z-index:10;background:var(--glass);backdrop-filter:sat
 nav::after{content:"";display:block;height:2px;background:linear-gradient(90deg,var(--red-2),var(--gold),var(--green-2))}
 .nav-in{max-width:1080px;margin:0 auto;padding:0 20px;height:52px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px}
-.brand svg{width:20px;height:20px;color:var(--green)}
+.brand svg{width:30px;height:30px;flex:none}
 .pill{border:0;cursor:pointer;border-radius:999px;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:8px 16px;transition:transform .15s,opacity .15s}
 .pill:hover{opacity:.9}.pill:active{transform:scale(.96)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill{color:#fff}}
 </style>
 <nav>
   <div class="nav-in">
-    <div class="brand"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.8 5.2 4.8 9.2 10 10-5.2.8-9.2 4.8-10 10-.8-5.2-4.8-9.2-10-10 5.2-.8 9.2-4.8 10-10z"/></svg>Wishlist</div>
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 22C6 11 12 5 18 5c5 0 8 4 8 10l1.5 6.5L5 23z" fill="#e8453c"/><path d="M13 8c3 2.5 6 6.500 7 12" fill="none" stroke="#c93a32" stroke-width="1.600" stroke-linecap="round"/><rect x="2.500" y="21" width="23" height="6.500" rx="3.200" fill="#f4f7fb" stroke="#cdd7e3" stroke-width=".8"/><circle cx="27.500" cy="21" r="3.400" fill="#f4f7fb" stroke="#cdd7e3" stroke-width=".8"/></svg>Wishlist</div>
   </div>
 </nav>
 
