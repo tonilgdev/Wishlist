@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wishlist de Navidad</title>
+<meta name="claude:search" content="Lista de deseos navideña en español con diseño minimalista tipo Apple. Muestra cuenta atrás hasta Navidad y progreso de regalos conseguidos; cada regalo es una tarjeta con nombre, descripción, precio y enlace. Se pueden filtrar por estado y precio. Tema claro y oscuro.">
+<style>
+/* Diseño: tipografía de sistema grande, tarjetas blancas redondeadas, rojo y verde solo como acentos */
+:root{
+  --bg:#f5f5f7; --card:#ffffff; --text:#1d1d1f; --sec:#6e6e73; --line:rgba(0,0,0,.08);
+  --red:#d70015; --red-2:#ff3b30; --green:#248a3d; --green-2:#30d158; --gold:#ff9f0a;
+  --glass:rgba(245,245,247,.75); --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 30px rgba(0,0,0,.06);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#000; --card:#1c1c1e; --text:#f5f5f7; --sec:#98989d; --line:rgba(255,255,255,.12);
+  --red:#ff453a; --green:#30d158; --glass:rgba(0,0,0,.7); --shadow:0 0 0 1px rgba(255,255,255,.05);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#000; --card:#1c1c1e; --text:#f5f5f7; --sec:#98989d; --line:rgba(255,255,255,.12);
+  --red:#ff453a; --green:#30d158; --glass:rgba(0,0,0,.7); --shadow:0 0 0 1px rgba(255,255,255,.05);
+  color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.4;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance}
+button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--red-2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:var(--glass);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+nav::after{content:"";display:block;height:2px;background:linear-gradient(90deg,var(--red-2),var(--gold),var(--green-2))}
+.nav-in{max-width:1080px;margin:0 auto;padding:0 20px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px}
+.brand svg{width:20px;height:20px;color:var(--green)}
+.pill{border:0;cursor:pointer;border-radius:999px;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:8px 16px;transition:transform .15s,opacity .15s}
+.pill:hover{opacity:.9}.pill:active{transform:scale(.96)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill{color:#fff}}
+</style>
+<nav>
+  <div class="nav-in">
+    <div class="brand"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.8 5.2 4.8 9.2 10 10-5.2.8-9.2 4.8-10 10-.8-5.2-4.8-9.2-10-10 5.2-.8 9.2-4.8 10-10z"/></svg>Wishlist</div>
+  </div>
+</nav>
+
+<style>
+.hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;width:calc(100% - 40px);max-width:1080px;margin:20px auto 16px;border-radius:36px;padding:104px 24px 72px;color:#fff;
+  background:linear-gradient(160deg,#0f5a3a 0%,#093a27 55%,#062a1c 100%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(45% 60% at 12% 100%,rgba(255,69,58,.55),transparent 70%),radial-gradient(40% 55% at 92% 0%,rgba(255,214,102,.28),transparent 70%)}
+.hero>*{position:relative;z-index:1}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.lights{position:absolute;inset:0 0 auto 0;height:90px;z-index:1;pointer-events:none}
+.lights span{position:absolute;top:0;left:var(--x);width:1.5px;height:var(--h);background:rgba(255,255,255,.35)}
+.lights span::after{content:"";position:absolute;left:50%;bottom:-11px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:var(--c);box-shadow:0 0 14px 3px var(--c);animation:tw 2.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes tw{50%{opacity:.4}}
+.lights span.hc::after{display:none}
+.hc svg{position:absolute;top:100%;left:50%;width:24px;height:44px;margin:-3px 0 0 -12px;transform-origin:12px 3px;animation:sw 4s ease-in-out infinite;animation-delay:var(--d);filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+@keyframes sw{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.star{width:44px;height:44px;color:#ffd166;filter:drop-shadow(0 0 14px rgba(255,209,102,.8));margin:0 auto 14px;display:block}
+.eyebrow{color:#ff8a80;font-weight:600;font-size:17px;letter-spacing:.02em}
+.hero h1{font-size:clamp(44px,9.5vw,96px);line-height:1.04;font-weight:700;letter-spacing:-.035em;margin:10px auto 0;max-width:12ch}
+.hero h1 span{background:linear-gradient(90deg,#ffd166,#ff9a8b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(22px,3vw,30px);font-weight:600;letter-spacing:-.015em;color:#ffd166;margin:22px auto 0;max-width:22ch;text-wrap:balance}
+</style>
+<header class="hero">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="lights" id="lights" aria-hidden="true"></div>
+  <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.8 5.2 4.8 9.2 10 10-5.2.8-9.2 4.8-10 10-.8-5.2-4.8-9.2-10-10 5.2-.8 9.2-4.8 10-10z"/></svg>
+  <div class="eyebrow" id="eyebrow">Navidad</div>
+  <h1>Mi lista de regalos.</h1>
+  <p>Espero que me hagáis muy feliz estas Navidades😎</p>
+</header>
+
+<style>
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.bento{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media (max-width:760px){.bento{grid-template-columns:1fr}}
+.tile{background:var(--card);border-radius:28px;box-shadow:var(--shadow);padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between;min-height:176px}
+.tile .lbl{font-size:15px;font-weight:600;color:var(--sec)}
+.tile .big{font-size:clamp(46px,6vw,64px);font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.tile .sub{font-size:15px;color:var(--sec)}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cd b{display:block;font-size:clamp(34px,4.4vw,46px);font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.cd span{display:block;margin-top:6px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
+.tile.days{background:linear-gradient(150deg,#ff453a,#b3111c);color:#fff}
+.tile.days .lbl,.tile.days .sub{color:rgba(255,255,255,.82)}
+.tile.prog{flex-direction:row;align-items:center;gap:20px}
+.ring{width:96px;height:96px;flex:none;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10;stroke-linecap:round}
+.ring .tr{stroke:var(--line)}
+.ring .fg{stroke:var(--green);transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)}
+</style>
+<section class="wrap" aria-label="Resumen">
+  <div class="bento">
+    <div class="tile days"><div class="lbl">Cuenta atrás</div>
+      <div class="cd" role="timer" aria-label="Tiempo que falta para Navidad"><div><b id="cd-d">0</b><span>días</span></div><div><b id="cd-h">00</b><span>horas</span></div><div><b id="cd-m">00</b><span>min</span></div><div><b id="cd-s">00</b><span>seg</span></div></div>
+      <div class="sub" id="st-days-l">hasta el 25 de diciembre</div></div>
+    <div class="tile prog">
+      <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="tr" cx="50" cy="50" r="42"/><circle class="fg" id="ring" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg>
+      <div><div class="lbl">Conseguidos</div><div class="big" id="st-got">0</div><div class="sub" id="st-got-l">de 0 regalos</div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.listhead{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin:64px 0 20px}
+.listhead h2{font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.03em}
+.seg{display:inline-flex;background:var(--line);border-radius:10px;padding:2px}
+.seg button{border:0;background:transparent;color:var(--text);font-size:14px;font-weight:500;padding:6px 14px;border-radius:8px;cursor:pointer;transition:background .2s}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.18);font-weight:600}
+.listhead h2{display:flex;align-items:center;gap:12px}
+.listhead h2 svg{width:32px;height:32px;flex:none;color:var(--red)}
+.filters{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+.price-f{display:flex;align-items:center;gap:12px;background:var(--line);border-radius:10px;padding:6px 14px;font-size:14px}
+.price-f label{font-weight:500;white-space:nowrap}
+.price-f input{width:150px;accent-color:var(--red);cursor:pointer}
+.price-f output{font-weight:600;min-width:72px;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.filters{width:100%}.price-f{width:100%}.price-f input{flex:1;width:auto}}
+.grid{list-style:none;margin:0;padding:0 0 56px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.gift::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--red-2),#b3111c)}
+.gift:nth-child(even)::before{background:linear-gradient(90deg,var(--green-2),#1e8e3e)}
+.gift{position:relative;overflow:hidden;background:var(--card);border-radius:28px;box-shadow:var(--shadow);padding:32px 24px 24px;display:flex;flex-direction:column;gap:14px;min-width:0;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.gift:hover{transform:translateY(-3px)}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.icon{width:56px;height:56px;border-radius:15px;display:grid;place-items:center;color:#fff;flex:none;background:linear-gradient(145deg,var(--a),var(--b))}
+.icon svg{width:30px;height:30px}
+.ex{font-size:12px;font-weight:600;color:var(--sec);background:var(--line);border-radius:999px;padding:3px 10px}
+.gift h3{font-size:22px;font-weight:600;letter-spacing:-.015em;line-height:1.2;overflow-wrap:anywhere}
+.done{font-weight:600;font-size:15px;color:var(--green)}
+.gift p{white-space:pre-line;color:var(--sec);font-size:16px;flex:1;overflow-wrap:anywhere}
+.price{font-size:28px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.buy{display:inline-block;text-decoration:none;font-weight:600;font-size:15px;color:var(--red);padding:7px 0}
+.buy:hover{text-decoration:underline}
+.buy[aria-disabled=true]{color:var(--sec);pointer-events:none}
+.chk{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:15px;color:var(--sec);user-select:none}
+.chk input{appearance:none;-webkit-appearance:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--sec);margin:0;cursor:pointer;display:grid;place-items:center;transition:all .2s}
+.chk input::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.500px 2.500px 0;transform:rotate(45deg) translate(-1px,-1px) scale(0);transition:transform .2s}
+.chk input:checked{background:var(--green);border-color:var(--green)}
+.chk input:checked::after{transform:rotate(45deg) translate(-1px,-1px) scale(1)}
+.del{border:0;background:none;color:var(--sec);font-size:13px;cursor:pointer;padding:4px 0;text-align:left;align-self:flex-start;opacity:.8}
+.del:hover{color:var(--red);opacity:1}
+.gift.got h3,.gift.got .price{opacity:.45}
+.gift.got h3{text-decoration:line-through}
+.empty{grid-column:1/-1;text-align:center;color:var(--sec);padding:56px 0;font-size:17px}
+</style>
+<main class="wrap">
+  <div class="listhead">
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8.5V20M12 8.5C9 8.5 7.5 7 8.5 5.5 10 4 12 6.5 12 8.5zM12 8.5c3 0 4.5-1.5 3.5-3C14 4 12 6.5 12 8.5z"/></svg>Mis deseos</h2>
+    <div class="filters">
+      <div class="seg" role="group" aria-label="Filtrar regalos">
+        <button type="button" data-f="all" aria-pressed="true">Todos</button>
+        <button type="button" data-f="todo" aria-pressed="false">Pendientes</button>
+        <button type="button" data-f="done" aria-pressed="false">Conseguidos</button>
+      </div>
+      <div class="price-f"><label for="pr">Precio máx.</label><input type="range" id="pr" min="0" max="100" step="5" value="100" aria-describedby="pr-v"><output id="pr-v" for="pr">Sin límite</output></div>
+    </div>
+  </div>
+  <ul class="grid" id="grid"></ul>
+</main>
+<style>
+footer{text-align:center;padding:8px 20px 72px}
+footer .msg{font-size:clamp(28px,5vw,44px);font-weight:700;letter-spacing:-.03em;background:linear-gradient(90deg,var(--red-2),var(--green-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+footer .row{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px auto 0;max-width:260px}
+footer .row i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+footer .row svg{width:22px;height:22px;color:var(--gold)}
+</style>
+<footer aria-hidden="true">
+  <div class="msg">Felices fiestas</div>
+  <div class="row"><i></i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.8 5.2 4.8 9.2 10 10-5.2.8-9.2 4.8-10 10-.8-5.2-4.8-9.2-10-10 5.2-.8 9.2-4.8 10-10z"/></svg><i></i></div>
+</footer>
+
+<style>
+.veil{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+.veil.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:480px;border-radius:28px;padding:22px 20px 20px;box-shadow:0 30px 80px rgba(0,0,0,.35);max-height:100%;overflow:auto}
+.sheet h2{font-size:22px;font-weight:700;letter-spacing:-.02em;text-align:center;margin-bottom:16px}
+.group{background:var(--card);border-radius:16px;overflow:hidden}
+.group label{display:block;padding:10px 16px 0;font-size:12px;font-weight:600;color:var(--sec);text-transform:uppercase;letter-spacing:.04em}
+.group input,.group textarea{display:block;width:100%;border:0;background:transparent;color:var(--text);padding:4px 16px 12px;font-size:17px;border-bottom:1px solid var(--line);border-radius:0}
+.group input:last-child{border-bottom:0}
+.group textarea{min-height:76px;resize:vertical}
+.group input:focus-visible,.group textarea:focus-visible{outline:none;background:color-mix(in srgb,var(--red-2) 7%,transparent)}
+.err{color:var(--red);font-size:14px;min-height:20px;margin:10px 4px 0}
+.acts{display:flex;gap:10px;margin-top:6px}
+.acts button{flex:1;border:0;border-radius:14px;padding:14px;font-size:17px;font-weight:600;cursor:pointer}
+.acts .cancel{background:var(--line);color:var(--text)}
+.acts .save{background:var(--red);color:#fff}
+</style>
+
+<script>
+/* LISTA DE REGALOS: edita aquí. Para marcar uno como conseguido, cambia got:false por got:true */
+var SEED=[
+ {
+  "id": "i1796756287406",
+  "name": "Ropa de Deporte",
+  "desc": "Os dejo libre elección de Marca 🙄\nTalla XL o 48",
+  "price": 0,
+  "link": "",
+  "got": false
+ },
+ {
+  "id": "i1796756344332",
+  "name": "Ropa",
+  "desc": "Zara, Massimo Duty, Springfield, Mango, etc Talla XL o 48",
+  "price": 0,
+  "link": "",
+  "got": false
+ },
+ {
+  "id": "i1796756475779",
+  "name": "Trivial Pursuit",
+  "desc": "Juego de mesa",
+  "price": 31.99,
+  "link": "https://amzn.eu/d/0a4oexGl",
+  "got": false
+ },
+ {
+  "id": "i1796756599818",
+  "name": "Party & Co",
+  "desc": "Juego de mesa",
+  "price": 23.96,
+  "link": "https://amzn.eu/d/04N1LrUp",
+  "got": false
+ },
+ {
+  "id": "i1796756676820",
+  "name": "Flipper Zero",
+  "desc": "Tecnologia",
+  "price": 179,
+  "link": "https://amzn.eu/d/01lAF4fF",
+  "got": false
+ },
+ {
+  "id": "i1796756857340",
+  "name": "Lo pequeño es posible - M.A. Bastos",
+  "desc": "Libro",
+  "price": 18.95,
+  "link": "https://www.casadellibro.com/libro-lo-pequeno-es-posible/9788423440405/17937184",
+  "got": false
+ },
+ {
+  "id": "i1796756920920",
+  "name": "El Manifiesto Comunista - Karl Marx",
+  "desc": "Libro",
+  "price": 9.45,
+  "link": "https://www.casadellibro.com/libro-el-manifiesto-comunista/9788499427652/8523975",
+  "got": false
+ },
+ {
+  "id": "i1796757042366",
+  "name": "Las 48 leyes del poder",
+  "desc": "Libro",
+  "price": 23.65,
+  "link": "https://www.casadellibro.com/libro-las-48-leyes-del-poder/9788467039054/1952659",
+  "got": false
+ },
+ {
+  "id": "i1796757467231",
+  "name": "Botas Presoterapia",
+  "desc": "Salud",
+  "price": 236.21,
+  "link": "https://www.decathlon.es/p/_/R-p-f106e8b9-cf0f-4094-8be0-26d5192214e0?mc=f106e8b9-cf0f-4094-8be0-26d5192214e0_c1",
+  "got": false
+ },
+ {
+  "id": "i1796757814229",
+  "name": "Plaud Note Flow Edition",
+  "desc": "Tecnologia",
+  "price": 179,
+  "link": "https://es.plaud.ai/products/plaud-note-pro?variant=68364422185073",
+  "got": false
+ },
+ {
+  "id": "i1796758064299",
+  "name": "Kode dot",
+  "desc": "Tecnologia",
+  "price": 169,
+  "link": "https://kode.diy/product/kode-dot",
+  "got": false
+ },
+ {
+  "id": "i1796758311237",
+  "name": "Raton MX Master 4S - Mac",
+  "desc": "Tecnologia",
+  "price": 110,
+  "link": "https://amzn.eu/d/08NiONYP",
+  "got": false
+ },
+ {
+  "id": "i1796758853900",
+  "name": "ETF o FI",
+  "desc": "Os dejo elegir, Anthropic tiene buena pinta. En Trade Republic se puede hacer jejeje",
+  "price": 0,
+  "link": "https://traderepublic.com/es-es/gift#gifts-that-last",
+  "got": false
+ },
+ {
+  "id": "i1796759240641",
+  "name": "Forza Horizon 6",
+  "desc": "PS5 Juego",
+  "price": 69.99,
+  "link": "https://store.playstation.com/es-es/product/UP6312-PPSA32152_00-0081086881064115",
+  "got": false
+ }
+];
+var items=SEED,filter="all",maxPrice=null;
+var eur=new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR"});
+var $=function(i){return document.getElementById(i)};
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+
+var GLYPHS=[
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.8 5.2 4.8 9.2 10 10-5.2.8-9.2 4.8-10 10-.8-5.2-4.8-9.2-10-10 5.2-.8 9.2-4.8 10-10z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8.5V20M12 8.5C9 8.5 7.5 7 8.5 5.5 10 4 12 6.5 12 8.5zM12 8.5c3 0 4.5-1.5 3.5-3C14 4 12 6.5 12 8.5z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10" width="8" height="11" rx="1"/><path d="M12 3c2 2 2.5 3.5 0 5.5C9.5 6.5 10 5 12 3zM6 21h12"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17v-6a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21a2 2 0 0 0 4 0M12 3v2"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l-5 7h3l-4 6h12l-4-6h3zM12 16v5"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5h4M12 2.5V5"/><circle cx="12" cy="13.5" r="8"/><path d="M4.5 12.5h15M5.5 16.5h13"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.2 7l15.6 10M4.2 17L19.8 7M9.5 4L12 6l2.5-2M9.5 20L12 18l2.5 2"/></svg>'
+];
+var COLORS=[["#c8202f","#8f1220"],["#2c8a57","#14532d"],["#d4a24c","#9a6a1c"],["#5f5f66","#2c2c2e"]];
+
+var eur0=new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR",maximumFractionDigits:0});
+function priceTop(){var m=items.reduce(function(a,i){return Math.max(a,i.price||0)},0);return Math.max(10,Math.ceil(m/10)*10)}
+function syncPrice(top){
+  var r=$("pr"),v=maxPrice===null?top:Math.min(maxPrice,top);
+  r.max=top;r.step=top>100?10:5;r.value=v;
+  $("pr-v").textContent=(maxPrice===null||v>=top)?"Sin límite":"Hasta "+eur0.format(v);
+}
+$("pr").addEventListener("input",function(){var top=priceTop(),v=parseFloat(this.value);maxPrice=v>=top?null:v;render()});
+function render(){
+  var g=$("grid");g.textContent="";
+  var top=priceTop();syncPrice(top);
+  var list=items.filter(function(i){
+    var okState=filter==="all"||(filter==="done"?i.got:!i.got);
+    var okPrice=maxPrice===null||(i.price!=null&&i.price<=Math.min(maxPrice,top));
+    return okState&&okPrice});
+  if(!list.length)g.appendChild(el("li","empty",items.length?"No hay regalos en esta vista.":"Todavía no hay regalos."));
+  list.forEach(function(it){
+    var idx=items.indexOf(it),li=el("li","gift"+(it.got?" got":""));
+    var top=el("div","top"),ic=el("div","icon");ic.setAttribute("aria-hidden","true");
+    var c=COLORS[idx%COLORS.length];ic.style.setProperty("--a",c[0]);ic.style.setProperty("--b",c[1]);ic.innerHTML=GLYPHS[idx%GLYPHS.length];
+    top.appendChild(ic);if(it.example)top.appendChild(el("span","ex","Ejemplo"));
+    li.appendChild(top);
+    li.appendChild(el("h3","",it.name));
+    li.appendChild(el("p","",it.desc||""));
+    li.appendChild(el("div","price",it.price?eur.format(it.price):"A elegir"));
+    var foot=el("div","foot");
+    var a=el("a","buy",it.link?"Ver producto ›":"Sin enlace");
+    if(/^https:\/\//.test(it.link||"")){a.href=it.link;a.target="_blank";a.rel="noopener noreferrer"}else a.setAttribute("aria-disabled","true");
+    foot.appendChild(a);
+    if(it.got)foot.appendChild(el("span","done","✓ Conseguido"));
+    li.appendChild(foot);g.appendChild(li);
+  });
+  var got=items.filter(function(i){return i.got}).length;
+  $("st-got").textContent=got;
+  $("st-got-l").textContent="de "+items.length+(items.length===1?" regalo":" regalos");
+  $("ring").style.strokeDashoffset=263.9*(1-(items.length?got/items.length:0));
+}
+function countdown(){
+  var n=new Date(),y=n.getFullYear(),x=new Date(y,11,25);
+  if(n-x>=864e5){y++;x=new Date(y,11,25)}
+  $("eyebrow").textContent="Navidad "+y;
+  var ms=Math.max(0,x-n),t=Math.floor(ms/1000),p=function(v){return String(v).padStart(2,"0")};
+  $("cd-d").textContent=Math.floor(t/86400);
+  $("cd-h").textContent=p(Math.floor(t%86400/3600));
+  $("cd-m").textContent=p(Math.floor(t%3600/60));
+  $("cd-s").textContent=p(t%60);
+  $("st-days-l").textContent=ms===0?"¡Feliz Navidad!":"hasta el 25 de diciembre";
+}
+setInterval(countdown,1000);
+document.querySelectorAll(".seg button").forEach(function(b){b.addEventListener("click",function(){
+  filter=b.dataset.f;document.querySelectorAll(".seg button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});render()})});
+
+/* Luces colgantes */
+(function(){
+  var box=$("lights"),cols=["#ff453a","#ffd166","#30d158","#ffffff"],n=15;
+  for(var i=0;i<n;i++){var s=document.createElement("span");
+    s.style.setProperty("--x",(3+i*(94/(n-1)))+"%");s.style.setProperty("--h",(16+(i%3)*16+(i%2)*6)+"px");
+    s.style.setProperty("--c",cols[i%4]);s.style.setProperty("--d",(-i*.37)+"s");
+    if(i%4===3){s.className="hc";s.style.setProperty("--h","14px");
+      s.innerHTML='<svg viewBox="0 0 24 44"><path d="M6 42V12a6 6 0 0 1 12 0v2" fill="none" stroke="#e8222f" stroke-width="5" stroke-linecap="round"/><path d="M6 42V12a6 6 0 0 1 12 0v2" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="3 4.5"/></svg>'}
+    box.appendChild(s)}
+})();
+/* Nieve dentro del panel */
+(function(){
+  var c=$("snow"),x=c.getContext("2d"),w=0,h=0,fl=[],dpr=Math.min(window.devicePixelRatio||1,2);
+  function size(){var r=c.getBoundingClientRect();w=r.width;h=r.height;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  size();addEventListener("resize",size);
+  for(var i=0;i<60;i++)fl.push({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.8,v:Math.random()*.5+.2,p:Math.random()*6});
+  function frame(){
+    x.clearRect(0,0,w,h);x.fillStyle="rgba(255,255,255,.8)";
+    fl.forEach(function(f){f.y+=f.v/Math.max(h,1)*1.2;f.p+=.01;if(f.y>1.02){f.y=-.02;f.x=Math.random()}
+      x.beginPath();x.arc(f.x*w+Math.sin(f.p)*8,f.y*h,f.r,0,6.283);x.fill()});
+    requestAnimationFrame(frame);
+  }
+  if(!matchMedia("(prefers-reduced-motion:reduce)").matches)frame();
+})();
+countdown();render();
+</script>
+</body>
+</html>
